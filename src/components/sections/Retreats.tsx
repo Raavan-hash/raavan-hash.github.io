@@ -1,135 +1,122 @@
+import Link from "next/link";
+import Image from "next/image";
+import type { CSSProperties } from "react";
+import { Ornament } from "@/components/motion/Ornament";
 import type { UpcomingRetreat } from "@/services/retreat.service";
 
-type Programme = {
-  slug: string;
-  name: string;
-  word: string;
-  meaning: string;
-  pillars: string[];
-  note: string;
-  days: number;
-  nights: number;
-  priceLabel: string;
-  dates: UpcomingRetreat[];
-};
+/** How many dates the reel shows; the rest are one link away. */
+const SHOWN = 6;
+/** Where each card flies in from as the section arrives (offset, turn), before it joins the ring. */
+const FLIGHT = [
+  { x: "-46vw", y: "30vh", r: "-24deg" },
+  { x: "-10vw", y: "70vh", r: "18deg" },
+  { x: "44vw", y: "52vh", r: "-20deg" },
+  { x: "52vw", y: "-34vh", r: "26deg" },
+  { x: "6vw", y: "-62vh", r: "-16deg" },
+  { x: "-50vw", y: "-28vh", r: "22deg" },
+];
 
-/** The upcoming dates grouped under their programme, in the order the programmes first come up. */
-function byProgramme(upcoming: UpcomingRetreat[]): Programme[] {
-  const map = new Map<string, Programme>();
-  for (const r of upcoming) {
-    const p = map.get(r.programmeSlug);
-    if (p) p.dates.push(r);
-    else
-      map.set(r.programmeSlug, {
-        slug: r.programmeSlug,
-        name: r.programme,
-        word: r.word,
-        meaning: r.meaning,
-        pillars: r.pillars,
-        note: r.note,
-        days: r.days,
-        nights: r.nights,
-        priceLabel: r.priceLabel,
-        dates: [r],
-      });
-  }
-  return [...map.values()];
-}
+const Arrow = ({ back = false }: { back?: boolean }) => (
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true" style={back ? { transform: "scaleX(-1)" } : undefined}>
+    <path d="M2 8h11M9 4l4 4-4 4" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+const Calendar = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+    <rect x="3.5" y="5" width="17" height="15" rx="2.5" />
+    <path d="M3.5 10h17M8 3v4M16 3v4M8 13.5h.01M12 13.5h.01M16 13.5h.01M8 17h.01M12 17h.01" strokeLinecap="round" />
+  </svg>
+);
+
+/** The bindu: a point of focus inside a circle, the mark of a sitting practice. */
+const Bindu = () => (
+  <svg className="rt-bindu" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
+    <circle cx="12" cy="12" r="9" />
+    <circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none" />
+  </svg>
+);
 
 /**
- * Retreats, a Switcher: one control for the two programmes, each state its practice beside every date as a row
- * that books. Plain radios and labels, so it works with scripting off and the first programme shows first.
+ * Retreats: "days of deep stillness". As the section comes up the screen the date cards fly in from all sides and
+ * gather in a small turning ring round a soft light (--e, the arrival); the section then holds while the ring
+ * opens and the cards glide out into their row (--q, the lead-in, data-preroll), and only then does the scroll
+ * move the row sideways (--p). The row can also be dragged or stepped with the arrows; the card in the middle
+ * turns plum. Phones get a swipeable rail.
  */
 export function Retreats({ upcoming }: { upcoming: UpcomingRetreat[] }) {
-  const programmes = byProgramme(upcoming);
+  const shown = upcoming.slice(0, SHOWN);
   return (
-    <section className="sec sec--retreats" id="retreats" aria-labelledby="retreats-h">
-      <div className="container">
-        <div className="head head--split">
-          <h2 id="retreats-h">Days of deep stillness</h2>
-          <p className="lead">Every retreat includes the nights, three meals a day and daily yoga, pranayama and meditation.</p>
+    <section className="sm sm-rt" id="retreats" aria-labelledby="retreats-h" data-scroll="h" data-preroll="120">
+      <div className="sm-ret__stage">
+        <span className="rt-glow" aria-hidden="true" />
+        <Ornament kind="chakra" className="rt-orn" />
+
+        <div className="wrap rt-head">
+          <h2 id="retreats-h" className="rt-title" data-reveal="">
+            Days of Deep <em>Stillness</em>
+          </h2>
+          <span className="rt-head__rule" aria-hidden="true" />
+          <p className="rt-head__lead" data-reveal="">
+            Every retreat includes the nights, three meals a day and daily yoga, pranayama and meditation.
+          </p>
         </div>
 
-        <div className="switch">
-          <div className="switch__control" role="radiogroup" aria-label="Retreat programme">
-            {programmes.map((p, i) => (
-              <label key={p.slug} className="switch__option">
-                <input type="radio" name="programme" value={p.slug} defaultChecked={i === 0} />
-                <span>{p.name}</span>
-              </label>
+        <div className="sm-ret__viewport rt-viewport" data-drag="">
+          <ol className="sm-ret__track rt-track" data-track="">
+            {shown.map((r, i) => (
+              <li
+                key={r.key}
+                className="rt-card"
+                style={{ "--k": i, "--fx": FLIGHT[i % 6].x, "--fy": FLIGHT[i % 6].y, "--fr": FLIGHT[i % 6].r } as CSSProperties}
+              >
+                <a className="rt-card__link" href={r.bookingUrl} draggable={false} aria-label={`Book ${r.programme}, ${r.dateLabel}, ${r.priceLabel}`}>
+                  <span className="rt-card__media">
+                    <Image src={r.photo.src} alt={r.photo.alt} fill draggable={false} sizes="(min-width: 900px) 260px, 80vw" />
+                  </span>
+                  <span className="rt-card__info">
+                    <span className="rt-card__len">
+                      <Calendar />
+                      {r.days} days, {r.nights} nights
+                    </span>
+                    <span className="rt-card__date">{r.dateLabel}</span>
+                    <span className="rt-card__rule" aria-hidden="true" />
+                    <span className="rt-card__meaning">
+                      <Bindu />
+                      {r.meaning}
+                    </span>
+                  </span>
+                  <span className="rt-card__price">{r.priceLabel}</span>
+                  <span className="rt-card__book">
+                    Book now <Arrow />
+                  </span>
+                </a>
+              </li>
             ))}
-          </div>
-
-          {programmes.map((p) => (
-            <div key={p.slug} className="switch__panel" data-panel={p.slug}>
-              <div className="prog">
-                <p className="prog__word" lang="pi">
-                  {p.word}
-                </p>
-                <h3 className="prog__name">{p.name}</h3>
-                <p className="prog__meaning">{p.meaning}</p>
-                <dl className="prog__facts">
-                  <div>
-                    <dt>Length</dt>
-                    <dd>
-                      {p.days} days, {p.nights} nights
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>Price</dt>
-                    <dd>{p.priceLabel}</dd>
-                  </div>
-                  <div>
-                    <dt>Practice</dt>
-                    <dd>{p.pillars.join(", ")}</dd>
-                  </div>
-                  <div>
-                    <dt>Format</dt>
-                    <dd>{p.note}</dd>
-                  </div>
-                </dl>
-              </div>
-
-              <table className="dates">
-                <caption className="visually-hidden">Upcoming dates for {p.name}</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Dates</th>
-                    <th scope="col">Stay</th>
-                    <th scope="col">Price</th>
-                    <th scope="col">
-                      <span className="visually-hidden">Book</span>
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {p.dates.map((d) => (
-                    <tr key={d.key}>
-                      <th scope="row" className="dates__when">
-                        {d.dateLabel}
-                      </th>
-                      <td>
-                        {d.days} days, {d.nights} nights
-                      </td>
-                      <td className="num">{d.priceLabel}</td>
-                      <td className="dates__act">
-                        <a className="btn btn--quiet" href={d.bookingUrl} aria-label={`Book ${d.programme}, ${d.dateLabel}`}>
-                          Book
-                        </a>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          ))}
+          </ol>
         </div>
 
-        <p className="sec__more">
-          <a className="link" href="/retreats">
-            See all {upcoming.length} retreat dates
-          </a>
-        </p>
+        <div className="wrap rt-controls">
+          <button type="button" className="rt-arrow" data-reel="prev" aria-label="Earlier dates">
+            <Arrow back />
+          </button>
+          <span className="rt-progress" aria-hidden="true">
+            <span className="rt-progress__thumb" />
+          </span>
+          <button type="button" className="rt-arrow" data-reel="next" aria-label="Later dates">
+            <Arrow />
+          </button>
+          <span className="rt-controls__rule" aria-hidden="true" />
+          <p className="rt-count">
+            <strong>{String(shown.length).padStart(2, "0")}</strong> of {upcoming.length} dates
+          </p>
+        </div>
+
+        <div className="wrap rt-more">
+          <Link className="rt-all" href="/retreats">
+            See all retreat dates <Arrow />
+          </Link>
+        </div>
       </div>
     </section>
   );

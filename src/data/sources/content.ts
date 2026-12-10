@@ -196,6 +196,5 @@ export const navCards: NavCard[] = [
 export const videos: VideoItem[] = [
   { youtubeId: "RYMAkz8WUUI", title: "Discover the Divine Power with Dr. Deepak Mittal", placement: "founder" },
   { youtubeId: "4zZE7uCMCXg", title: "Activate the chakras of your body", placement: "films" },
-  { youtubeId: "_M-39Z6GkIA", title: "Divine Soul Yoga promo", placement: "films" },
   { youtubeId: "ckNbNhjkyfk", title: "International Yoga Day in Amsterdam", placement: "films" },
 ];

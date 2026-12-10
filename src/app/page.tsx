@@ -1,15 +1,23 @@
 // Presentation layer: the home page. It only talks to services, never to data sources.
-/* Hallmark redesign (full): shape Photographic, job book. Hero kept (the client's scroll film), then the
-   retreats as a Switcher, the stay (the hall, then four steps), the classes (the kept lotus film), the founder
-   and the guides, the films as rows on the plum band, the visit facts beside the farmhouse, the footer mast. */
+/* type: place (a yoga studio and retreat centre)
+   deal: hero = the client's scroll film (kept by the client's choice, waived), nav nav-cards, footer footer-visit,
+         rhythm space, buttons solid, mark = the client's logo, offer pair, place bleed, type moment name
+         (close-word), close close-word; palette = the client's own colours (start.mjs brand), type bricolage
+   moments: photo-chapters in #stay (a retreat shown in four photographs), word-highlight in #about (the founding
+            story lights up as it is read) */
+import { KitScripts } from "@/components/kit/KitScripts";
+import { MotionLayer } from "@/components/kit/MotionLayer";
+import { ScrollMotion } from "@/components/motion/ScrollMotion";
 import { About } from "@/components/sections/About";
 import { Classes } from "@/components/sections/Classes";
 import { Closing } from "@/components/sections/Closing";
 import { Films } from "@/components/sections/Films";
+import { Flow } from "@/components/sections/Flow";
 import { Header } from "@/components/sections/Header";
 import { HeroFilm } from "@/components/sections/HeroFilm";
 import { Retreats } from "@/components/sections/Retreats";
-import { Stay } from "@/components/sections/Stay";
+import { StayFilm } from "@/components/sections/StayFilm";
+import { Teachers } from "@/components/sections/Teachers";
 import { Visit } from "@/components/sections/Visit";
 import { retreatService } from "@/services/retreat.service";
 import { siteService } from "@/services/site.service";
@@ -36,19 +44,20 @@ export default async function Home() {
       <main id="top">
         <HeroFilm
           greeting="Goedemorgen,"
-          wordmark="Divine Soul"
           title="Yoga retreats in a forest near Utrecht"
           primaryHref="#retreats"
           primaryLabel="See retreat dates"
           secondaryHref="#classes"
           secondaryLabel="View Amsterdam classes"
         />
-        <Retreats upcoming={upcoming} />
-        <Stay chapters={chapters} />
-        <Classes types={classes.types} times={classes.times} prices={classes.prices} location={classes.location} bookingUrl={site.bookingUrl} />
-        <About founder={portrait} founderFilm={videos.founder} />
-        <Films films={videos.films} channelUrl={youtube} />
+        <Flow />
         <Visit location={visit.location} hours={visit.hours} studio={classes.location} />
+        <Classes types={classes.types} times={classes.times} prices={classes.prices} location={classes.location} bookingUrl={site.bookingUrl} />
+        <Retreats upcoming={upcoming} />
+        <StayFilm chapters={chapters} />
+        <About founder={portrait} />
+        <Teachers founderFilm={videos.founder} />
+        <Films films={videos.founder ? [...videos.films.slice(0, 1), videos.founder, ...videos.films.slice(1)] : videos.films} channelUrl={youtube} />
       </main>
       <Closing site={site} location={visit.location} hours={visit.hours} fromPrice={fromPrice} />
       <nav className="actionbar" aria-label="Quick actions">
@@ -56,6 +65,9 @@ export default async function Home() {
           {site.mainAction.label}
         </a>
       </nav>
+      <KitScripts />
+      <MotionLayer />
+      <ScrollMotion />
     </>
   );
 }

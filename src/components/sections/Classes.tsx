@@ -8,9 +8,9 @@ const FILM = { seconds: 8, bloomEnd: 3.0, bloomShare: 0.42, w: 1280, h: 720 };
 /** Petal tips of the open flower, in film pixels: each annotation's line starts at one. Left for the times, right for the prices. */
 const TIPS_LEFT: [number, number][] = [[425, 215], [312, 328], [372, 470], [600, 540]];
 const TIPS_RIGHT: [number, number][] = [[790, 210], [915, 255], [995, 352], [890, 515]];
-/** The annotations arrive one by one after the bloom: times first, then prices. */
-const FIRST = 0.46;
-const STEP = 0.058;
+/** The annotations arrive in pairs while the flower opens: one time on the left and one price on the right together. */
+const FIRST = 0.12;
+const STEP = 0.09;
 const RISE = 0.07;
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -122,7 +122,8 @@ export function Classes({
       shown += (target - shown) * 0.16;
       if (Math.abs(target - shown) < 0.0005) shown = target;
       const t = filmTime(shown);
-      if (v.readyState >= 1 && Math.abs(v.currentTime - t) > 0.01) v.currentTime = t;
+      // one seek at a time, so the bloom never stutters
+      if (v.readyState >= 1 && !v.seeking && Math.abs(v.currentTime - t) > 0.01) v.currentTime = t;
 
       let newest = -1;
       notes.forEach((n, i) => {
@@ -137,7 +138,7 @@ export function Classes({
         if (line > 0.5) newest = i;
       });
       lines.forEach((ln, i) => ln.g.classList.toggle("is-newest", i === newest && shown < 0.96));
-      if (shown !== target) raf = requestAnimationFrame(frame);
+      if (shown !== target || Math.abs(v.currentTime - t) > 0.01) raf = requestAnimationFrame(frame);
     };
 
     const read = () => {
@@ -169,11 +170,11 @@ export function Classes({
   }, []);
 
   return (
-    <section className="sec sec--classes" id="classes" aria-labelledby="classes-h">
-      <div className="container">
-        <div className="head head--split">
-          <h2 id="classes-h">Classes at 7 am and 6 pm</h2>
-          <p className="lead">
+    <section className="section" id="classes" aria-labelledby="classes-h">
+      <div className="wrap">
+        <div className="section-head section-head--split">
+          <h2 id="classes-h">Same mat at 7 am <em>and 6 pm</em></h2>
+          <p>
             Classes and prices at {location.street}, near Amsterdam RAI station.{" "}
             <a className="link" href={bookingUrl}>
               See the live schedule
@@ -212,7 +213,7 @@ export function Classes({
               <p className="notes__label">Prices</p>
               <ul>
                 {prices.map((row, i) => (
-                  <Note key={row.name} row={row} at={FIRST + (times.length + i) * STEP} side="right" i={i} />
+                  <Note key={row.name} row={row} at={FIRST + i * STEP} side="right" i={i} />
                 ))}
               </ul>
             </div>
@@ -220,12 +221,14 @@ export function Classes({
         </div>
       </div>
 
-      <div className="container">
-        <ul className="class-types" aria-label="Classes on the timetable">
-          {types.map((t) => (
-            <li key={t}>{t}</li>
-          ))}
-        </ul>
+      <div className="wrap">
+        <div className="class-band" data-band aria-hidden="true">
+          <p>
+            {[...types, ...types, ...types].map((t, i) => (
+              <span key={i}>{t}</span>
+            ))}
+          </p>
+        </div>
       </div>
     </section>
   );
