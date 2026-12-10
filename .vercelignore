@@ -1,0 +1,8 @@
+.env*
+!.env.local.example
+.taste-skill
+shots
+.next
+node_modules
+public/dev
+*.tsbuildinfo

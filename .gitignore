@@ -45,3 +45,6 @@ public/dev/
 # local work folders (design checks, screenshots)
 .taste-skill/
 shots/
+
+.vercel
+.env*
