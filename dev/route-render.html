@@ -1,0 +1,66 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/dev/maplibre-gl.css">
+<style>html,body,#map{margin:0;width:100%;height:100%;overflow:hidden;background:#000}.maplibregl-ctrl-bottom-right,.maplibregl-ctrl-bottom-left{display:none}</style>
+</head><body><div id="map"></div>
+<script src="/dev/maplibre-gl.js"></script>
+<script>
+// DEV ONLY: renders the route flight frame by frame for the scroll film (driven by tools/render-route.mjs).
+const PATH = [     [5.179328, 52.178156], [5.179385, 52.178152], [5.179517, 52.178144], [5.179584, 52.178141], [5.179701, 52.178134],     [5.179839, 52.178126], [5.18036, 52.1781], [5.180575, 52.178089], [5.18057, 52.178057], [5.180755, 52.178049],     [5.181452, 52.178017], [5.181806, 52.177997], [5.181913, 52.177999], [5.182256, 52.177977], [5.182764, 52.177955],     [5.182949, 52.17794], [5.18297, 52.177977], [5.184066, 52.177926], [5.184791, 52.177884], [5.185337, 52.177843],   ];
+const DRIVE = [[5.185337, 52.177843], [5.185099, 52.176643]];
+const HOUSE = DRIVE[1];
+const KEY = "3TphRv5h8YsTzwnjgZwy";
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)); const ease=t=>t*t*(3-2*t);
+const metres=(a,b)=>{const k=Math.cos((a[1]+b[1])/2*Math.PI/180);return Math.hypot((b[0]-a[0])*k*111320,(b[1]-a[1])*110540)};
+function measure(line){const at=[0];for(let i=1;i<line.length;i++)at.push(at[i-1]+metres(line[i-1],line[i]));const L=at[at.length-1];
+  const cut=d=>{if(d<=0)return[line[0],line[0]];if(d>=L)return line;const i=at.findIndex(v=>v>=d);const f=(d-at[i-1])/((at[i]-at[i-1])||1);return[...line.slice(0,i),[line[i-1][0]+(line[i][0]-line[i-1][0])*f,line[i-1][1]+(line[i][1]-line[i-1][1])*f]]};return{L,cut}}
+const heading=(a,b)=>{const k=Math.cos(a[1]*Math.PI/180);return Math.atan2((b[0]-a[0])*k,b[1]-a[1])*180/Math.PI};
+const WHOLE=[...PATH,...DRIVE.slice(1)]; const all=measure(WHOLE), walk=measure(PATH), drive=measure(DRIVE);
+const line=c=>({type:'Feature',properties:{},geometry:{type:'LineString',coordinates:c}});
+const point=c=>({type:'Feature',properties:{},geometry:{type:'Point',coordinates:c}});
+const map=new maplibregl.Map({container:'map',style:'https://api.maptiler.com/maps/hybrid/style.json?key='+KEY,center:PATH[0],zoom:15.6,pitch:40,bearing:60,interactive:false,fadeDuration:0,attributionControl:false,canvasContextAttributes:{preserveDrawingBuffer:true}});
+map.on('load',()=>{
+  const s=96,c=document.createElement('canvas');c.width=c.height=s;const g=c.getContext('2d');g.translate(s/2,s/2);
+  g.beginPath();g.arc(0,0,40,0,7);g.fillStyle='rgba(243,217,164,0.35)';g.fill();
+  g.beginPath();g.moveTo(0,-26);g.lineTo(19,20);g.lineTo(0,10);g.lineTo(-19,20);g.closePath();g.lineJoin='round';g.lineWidth=5;g.strokeStyle='#fff';g.stroke();g.fillStyle='#44233b';g.fill();
+  map.addImage('arrow',g.getImageData(0,0,s,s),{pixelRatio:1.3});
+  map.addSource('ahead',{type:'geojson',data:line(PATH)}); map.addSource('drive-ahead',{type:'geojson',data:line(DRIVE)});
+  map.addSource('walked',{type:'geojson',data:line([PATH[0],PATH[0]])}); map.addSource('drive-walked',{type:'geojson',data:line([DRIVE[0],DRIVE[0]])});
+  map.addSource('walker',{type:'geojson',data:point(PATH[0])});
+  map.addSource('ends',{type:'geojson',data:{type:'FeatureCollection',features:[{...point(PATH[0]),properties:{name:'Hollandsche Rading station'}},{...point(HOUSE),properties:{name:'Divine Soul Yoga'}}]}});
+  const L=(id,src,paint,dash)=>map.addLayer({id,type:'line',source:src,layout:{'line-cap':'round','line-join':'round'},paint:Object.assign(paint,dash?{'line-dasharray':dash}:{})});
+  L('ahead-case','ahead',{'line-color':'#1d0e18','line-width':11,'line-opacity':0.35});
+  L('ahead','ahead',{'line-color':'#fff6e4','line-width':6,'line-opacity':0.8},[1,1.4]);
+  L('drive-ahead','drive-ahead',{'line-color':'#fff6e4','line-width':6,'line-opacity':0.8},[1,1.4]);
+  L('walked-glow','walked',{'line-color':'#e6c27a','line-width':30,'line-blur':12,'line-opacity':0.55});
+  L('walked-case','walked',{'line-color':'#44233b','line-width':16});
+  L('walked','walked',{'line-color':'#f3d9a4','line-width':9});
+  L('drive-case','drive-walked',{'line-color':'#44233b','line-width':14});
+  L('drive-walked','drive-walked',{'line-color':'#f3d9a4','line-width':8},[1.4,1]);
+  map.addLayer({id:'ends',type:'circle',source:'ends',paint:{'circle-radius':13,'circle-color':'#fff6e4','circle-stroke-color':'#44233b','circle-stroke-width':4}});
+  map.addLayer({id:'ends-label',type:'symbol',source:'ends',layout:{'text-field':['get','name'],'text-size':28,'text-offset':[0,-1.4],'text-anchor':'bottom','text-font':['Noto Sans Bold'],'text-allow-overlap':true},paint:{'text-color':'#44233b','text-halo-color':'#fff6e4','text-halo-width':3}});
+  map.addLayer({id:'walker',type:'symbol',source:'walker',layout:{'icon-image':'arrow','icon-rotation-alignment':'map','icon-pitch-alignment':'map','icon-allow-overlap':true,'icon-ignore-placement':true}});
+  window.__ready=true;
+});
+// the film: 0-12% a high overview easing down onto the station; 12-88% the walk, camera low behind the walker;
+// 88-100% a slow turn above the farmhouse
+let bearing=null;
+window.renderFrame=(i,n)=>new Promise(res=>{
+  const t=i/(n-1);
+  const intro=ease(clamp(t/0.12)), w=ease(clamp((t-0.12)/0.76)), out=ease(clamp((t-0.88)/0.12));
+  const d=w*all.L, head=all.cut(d), here=head[head.length-1];
+  map.getSource('walked').setData(line(walk.cut(d))); map.getSource('drive-walked').setData(line(drive.cut(d-walk.L)));
+  map.getSource('walker').setData(point(here));
+  const ahead=all.cut(Math.min(all.L,d+70)); const want=d<all.L-2?heading(here,ahead[ahead.length-1]):heading(PATH[PATH.length-2],HOUSE);
+  if(bearing===null)bearing=want; else {const dd=((want-bearing+540)%360)-180; bearing+=dd*0.08;}
+  map.setLayoutProperty('walker','icon-rotate',want);
+  const mid=[(PATH[0][0]+HOUSE[0])/2,(PATH[0][1]+HOUSE[1])/2];
+  const cx=mid[0]+(here[0]-mid[0])*intro, cy=mid[1]+(here[1]-mid[1])*intro;
+  const zoom=15.9+(18.1-15.9)*intro+(18.5-18.1)*out;
+  const pitch=35+(62-35)*intro-(12)*out;
+  const br=(bearing-25)*(1-intro)+bearing*intro+40*out;
+  map.jumpTo({center:[cx,cy],zoom,pitch,bearing:br});
+  map.once('idle',()=>res(true));
+  map.triggerRepaint();
+});
+</script></body></html>
