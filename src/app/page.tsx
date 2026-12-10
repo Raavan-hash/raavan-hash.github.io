@@ -1,69 +1,72 @@
-import Image from "next/image";
+// Presentation layer: the home page. It only talks to services, never to data sources.
+/* type: place (a yoga studio and retreat centre)
+   deal: hero = the client's scroll film (kept by the client's choice, waived), nav nav-cards, footer footer-visit,
+         rhythm space, buttons solid, mark = the client's logo, offer pair, place bleed, type moment name
+         (close-word), close close-word; palette = the client's own colours (start.mjs brand), type bricolage
+   moments: photo-chapters in #stay (a retreat shown in four photographs), word-highlight in #about (the founding
+            story lights up as it is read) */
+import { KitScripts } from "@/components/kit/KitScripts";
+import { MotionLayer } from "@/components/kit/MotionLayer";
+import { ScrollMotion } from "@/components/motion/ScrollMotion";
+import { About } from "@/components/sections/About";
+import { Classes } from "@/components/sections/Classes";
+import { Closing } from "@/components/sections/Closing";
+import { Films } from "@/components/sections/Films";
+import { Header } from "@/components/sections/Header";
+import { HeroFilm } from "@/components/sections/HeroFilm";
+import { Retreats } from "@/components/sections/Retreats";
+import { Stay } from "@/components/sections/Stay";
+import { Teachers } from "@/components/sections/Teachers";
+import { Visit } from "@/components/sections/Visit";
+import { retreatService } from "@/services/retreat.service";
+import { siteService } from "@/services/site.service";
+import { studioService } from "@/services/studio.service";
 
-export default function Home() {
+export default async function Home() {
+  const [site, navCards, upcoming, fromPrice, classes, visit, chapters, videos, portrait] = await Promise.all([
+    siteService.getSiteInfo(),
+    siteService.getNavCards(),
+    retreatService.getUpcoming(12),
+    retreatService.getLowestPrice(),
+    studioService.getClasses(),
+    siteService.getVisit(),
+    siteService.getChapters(),
+    siteService.getVideos(),
+    siteService.getFounderPortrait(),
+  ]);
+
+  const youtube = site.socials.find((s) => s.label === "YouTube")?.href;
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <>
+      <Header site={site} cards={navCards} />
+      <main id="top">
+        <HeroFilm
+          greeting="Goedemorgen,"
+          wordmark="Divine Soul"
+          title="Yoga retreats in a forest near Utrecht"
+          primaryHref="#retreats"
+          primaryLabel="See retreat dates"
+          secondaryHref="#classes"
+          secondaryLabel="View Amsterdam classes"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+        <Visit location={visit.location} hours={visit.hours} studio={classes.location} />
+        <Classes types={classes.types} times={classes.times} prices={classes.prices} location={classes.location} bookingUrl={site.bookingUrl} />
+        <Retreats upcoming={upcoming} />
+        <Stay chapters={chapters} />
+        <About founder={portrait} />
+        <Teachers founderFilm={videos.founder} />
+        <Films films={videos.films} channelUrl={youtube} />
       </main>
-    </div>
+      <Closing site={site} location={visit.location} hours={visit.hours} fromPrice={fromPrice} />
+      <nav className="actionbar" aria-label="Quick actions">
+        <a className="btn btn--primary" href={site.mainAction.href}>
+          {site.mainAction.label}
+        </a>
+      </nav>
+      <KitScripts />
+      <MotionLayer />
+      <ScrollMotion />
+    </>
   );
 }
