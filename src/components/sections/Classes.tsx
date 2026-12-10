@@ -169,11 +169,11 @@ export function Classes({
   }, []);
 
   return (
-    <section className="section" id="classes" aria-labelledby="classes-h">
-      <div className="wrap">
-        <div className="section-head section-head--split">
-          <h2 id="classes-h">Same mat at 7 am <em>and 6 pm</em></h2>
-          <p>
+    <section className="sec sec--classes" id="classes" aria-labelledby="classes-h">
+      <div className="container">
+        <div className="head head--split">
+          <h2 id="classes-h">Classes at 7 am and 6 pm</h2>
+          <p className="lead">
             Classes and prices at {location.street}, near Amsterdam RAI station.{" "}
             <a className="link" href={bookingUrl}>
               See the live schedule
@@ -220,14 +220,12 @@ export function Classes({
         </div>
       </div>
 
-      <div className="wrap">
-        <div className="class-band" data-band aria-hidden="true">
-          <p>
-            {[...types, ...types, ...types].map((t, i) => (
-              <span key={i}>{t}</span>
-            ))}
-          </p>
-        </div>
+      <div className="container">
+        <ul className="class-types" aria-label="Classes on the timetable">
+          {types.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
       </div>
     </section>
   );

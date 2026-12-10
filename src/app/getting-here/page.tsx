@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { RouteFilm } from "@/components/sections/RouteFilm";
 import { siteService } from "@/services/site.service";
+import "./route.css";
 
 export const metadata: Metadata = {
   title: "Getting here: the walk from Hollandsche Rading station | Divine Soul Yoga",

@@ -48,3 +48,5 @@ shots/
 
 .vercel
 .env*
+
+.hallmark/

@@ -250,7 +250,7 @@ export function HeroFilm({ greeting, wordmark, title, primaryHref, primaryLabel,
         </p>
         <canvas ref={cut} className="film__cut" aria-hidden="true" />
 
-        <div className="wrap film__opening">
+        <div className="container film__opening">
           <p className="film__greeting">{greeting}</p>
           <h1 id="hero-h">{title}</h1>
           <div className="film__actions">
@@ -259,7 +259,6 @@ export function HeroFilm({ greeting, wordmark, title, primaryHref, primaryLabel,
             </a>
             <a className="film__secondary" href={secondaryHref}>
               {secondaryLabel}
-              <span aria-hidden="true">?</span>
             </a>
           </div>
         </div>

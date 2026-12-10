@@ -1,69 +1,49 @@
-import type { CSSProperties } from "react";
+import { VideoLightbox } from "@/components/ui/VideoLightbox";
 import type { ImageAsset } from "@/types/domain";
 
-const STATEMENT =
-  "Dr. Deepak Mittal founded Divine Soul Yoga in the foothills of the Himalayas and opened its first Dutch studio in Amsterdam in March 2021. He teaches yoga, Vipassana and *healing* to people who have never meditated before.";
-
-const RING = "Dr. Deepak Mittal · Founder · Amsterdam since 2021 · ";
+type Video = { youtubeId: string; title: string; thumbnail: string };
 
 /**
- * About: "the statement". A pinned 240svh runway. The founder's statement lights up word by word at the pace of
- * the scroll; his portrait rises into an arch beside it, and a ring of type turns with the scroll on its edge.
+ * About and the teachers in one section: the founder's statement set large beside his portrait, then the two
+ * guides as rows, with the founder's film one click away. #teachers stays the anchor the nav links to.
  */
-export function About({ founder }: { founder: ImageAsset }) {
-  const words = STATEMENT.split(" ");
+export function About({ founder, founderFilm }: { founder: ImageAsset; founderFilm: Video | null }) {
   return (
-    <section className="sm sm-about" id="about" aria-labelledby="about-h" data-scroll="pin">
-      <div className="sm-about__stage">
-        <div className="wrap sm-about__grid">
-          <div className="sm-about__text">
-            <h2 id="about-h" className="sm-about__statement" style={{ "--n": words.length } as CSSProperties}>
-              {words.map((w, i) => {
-                const em = w.startsWith("*");
-                const word = w.replace(/\*/g, "");
-                return (
-                  <span key={i} className="sm-about__w" style={{ "--w": i } as CSSProperties}>
-                    {em ? <em>{word}</em> : word}{" "}
-                  </span>
-                );
-              })}
+    <section className="sec sec--about" id="about" aria-labelledby="about-h">
+      <div className="container">
+        <div className="founder">
+          <div className="founder__text">
+            <h2 id="about-h" className="founder__statement">
+              Dr. Deepak Mittal founded Divine Soul Yoga in the foothills of the Himalayas and opened its first Dutch
+              studio in Amsterdam in March 2021.
             </h2>
-            <p className="sm-about__sign">
-              <span>Dr. Deepak Mittal</span>
-              Founder of Divine Soul Yoga
-            </p>
-            <ul className="sm-about__facts">
-              <li>
-                <span>Himalayas</span>Where the practice began
-              </li>
-              <li>
-                <span>2021</span>The Amsterdam studio opens
-              </li>
-              <li>
-                <span>First-timers</span>Welcome in every class
-              </li>
-            </ul>
+            <p className="lead">He teaches yoga, Vipassana and healing to people who have never meditated before.</p>
           </div>
+          <figure className="founder__portrait">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={founder.src} alt={founder.alt} width={founder.width} height={founder.height} loading="lazy" />
+          </figure>
+        </div>
 
-          <div className="sm-about__visual">
-            <figure className="sm-about__arch">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={founder.src} alt={founder.alt} width={founder.width} height={founder.height} loading="lazy" />
-            </figure>
-            <svg className="sm-about__ring" viewBox="0 0 200 200" aria-hidden="true">
-              <defs>
-                <path id="sm-ring-path" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
-              </defs>
-              <circle cx="100" cy="100" r="98" />
-              <text>
-                <textPath href="#sm-ring-path">{RING.repeat(2)}</textPath>
-              </text>
-              <g transform="translate(100 100)" className="sm-about__bindu">
-                <circle r="16" fill="none" strokeWidth="1.6" />
-                <circle r="5" />
-              </g>
-            </svg>
-          </div>
+        <div className="guides" id="teachers">
+          <h2 id="teachers-h" className="guides__head">
+            Guides to inner peace
+          </h2>
+          <dl className="guides__rows">
+            <div>
+              <dt>Dr. Deepak Mittal</dt>
+              <dd>Founder. Leads the retreats.</dd>
+            </div>
+            <div>
+              <dt>Dr. Amit Khanna</dt>
+              <dd>Physiotherapist and yoga therapist. Leads the one-to-one therapy.</dd>
+            </div>
+          </dl>
+          {founderFilm && (
+            <VideoLightbox video={founderFilm} className="btn btn--quiet guides__film">
+              Watch Dr. Mittal&apos;s film
+            </VideoLightbox>
+          )}
         </div>
       </div>
     </section>

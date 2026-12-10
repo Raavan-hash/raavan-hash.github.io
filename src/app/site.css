@@ -1,0 +1,718 @@
+/* Hallmark · shape: Photographic (swapped from Letter) · genre: editorial · theme: brand · redesign: full
+ * paper: oklch(96.1% 0.025 62) · accent: oklch(46.4% 0.08 3) · display: Gilda Display · body: Lora · hero: kept · nav: edge-aligned · footer: mast · signature: kept (the Buddha scroll film)
+ * axes: cream/serif/rose · posture: kept · contrast: pass · fold: waived · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H3 E4 S4 R4 V4 · weakest: H, the hero is the client's film, kept by request; the type around it is now the brand serif */
+/* Hallmark · dropped "", #sm-ring-path, #vf-blob, #vf-under-fill, {first.href}, {r.bookingUrl} · the turning ornaments and their ids are gone; "Every date" now opens /retreats and each date row books through {d.bookingUrl}; the empty hook was the old scroll-reveal marker */
+@import url("./tokens.css");
+@import url("./base.css");
+
+:root {
+  /* the hero film, the lotus film and the route film: their own colours, kept from the client's films */
+  --color-film-1: #140810;
+  --color-film-2: #fff8f1;
+  --color-film-3: rgb(255 248 241 / 0.84);
+  --color-film-4: rgb(20 8 16 / 0.78);
+  --color-film-5: rgb(20 8 16 / 0.42);
+  --color-film-6: rgb(20 8 16 / 0);
+  --color-film-7: rgb(255 214 150 / 0.22);
+  --color-film-8: rgb(0 0 0 / 0.3);
+  --color-film-9: rgb(255 248 241 / 0.85);
+  --color-film-10: rgb(20 8 16 / 0.88);
+  --color-film-11: rgb(20 8 16 / 0.62);
+  --color-film-12: oklch(14% 0.025 340);
+  --color-film-13: rgb(20 8 16 / 0.85);
+  --color-film-14: rgb(255 244 236 / 0.86);
+  --color-film-15: rgb(255 244 236 / 0.72);
+  --color-film-16: rgb(255 244 236 / 0);
+  --color-film-17: #f6dcd6;
+  --color-film-18: rgb(246 220 214 / 0);
+  --color-film-19: #b48a3c;
+  --color-film-20: #fff6e4;
+  --color-film-21: #e6c27a;
+  --color-film-22: #8d6a2b;
+  --color-film-23: #6d4a5f;
+  --color-film-24: #1d2418;
+}
+
+
+:root {
+  --nav: 72px;
+  --bar: 0px;
+  --display-weight: 400;
+  --tracking-display: -0.01em;
+}
+body { font-size: 1.0625rem; }
+h1, h2, h3 { color: var(--color-ink); }
+
+/* ---- controls: one primary style, one quiet, one for the plum band; eight states each */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs);
+  min-height: 48px; padding: 0 var(--space-lg); border: 1px solid transparent; border-radius: var(--radius-pill);
+  font: 500 var(--text-md) / 1 var(--font-body); text-decoration: none; cursor: pointer; white-space: nowrap;
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; transition: none; }
+.btn:active { transform: translateY(1px); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
+.btn--primary { background: var(--color-accent); color: var(--color-accent-ink); }
+.btn--primary:hover { background: var(--color-ink); }
+.btn--quiet { background: transparent; color: var(--color-ink); border-color: var(--color-rule); min-height: 44px; padding: 0 var(--space-md); }
+.btn--quiet:hover { border-color: var(--color-ink); background: var(--color-paper-2); }
+.btn--on-band { background: var(--color-on-night); color: var(--color-ink); }
+.btn--on-band:hover { background: var(--color-gold); color: var(--color-gold-ink); }
+.link { color: var(--color-accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.link:hover { color: var(--color-ink); }
+.link:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible + span { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip-link { position: absolute; left: var(--space-md); top: -100px; z-index: var(--z-modal); padding: var(--space-xs) var(--space-md); background: var(--color-paper); color: var(--color-ink); }
+.skip-link:focus-visible { top: var(--space-md); }
+
+/* ---- the nav: edge-aligned, the wordmark left, the destinations and the booking right */
+.nav { position: relative; z-index: var(--z-sticky-nav); color: var(--color-ink); background: var(--color-paper); border-bottom: 1px solid var(--color-rule); }
+body:has(.hero.film) .nav { position: absolute; inset: 0 0 auto; background: transparent; border-color: transparent; color: var(--color-on-night); }
+.nav__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); min-height: var(--nav); }
+.nav__mark { display: inline-flex; align-items: center; gap: var(--space-sm); text-decoration: none; font: 400 1.375rem / 1 var(--font-display); }
+.nav__mark img { width: 32px; height: 32px; }
+.nav__menu { display: flex; align-items: center; gap: var(--space-lg); }
+.nav__link, .nav__ways summary { color: inherit; text-decoration: none; font-size: var(--text-md); cursor: pointer; }
+.nav__link:hover, .nav__ways summary:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+.nav__ways { position: relative; }
+.nav__ways summary { list-style: none; }
+.nav__ways summary::-webkit-details-marker { display: none; }
+.nav__ways ul { position: absolute; top: calc(100% + var(--space-sm)); left: 0; z-index: var(--z-dropdown); width: 300px; margin: 0; padding: var(--space-xs); list-style: none; background: var(--color-paper); color: var(--color-ink); border: 1px solid var(--color-rule); border-radius: var(--radius-card); }
+.nav__ways a { display: grid; gap: var(--space-3xs); padding: var(--space-sm); border-radius: var(--radius-card); text-decoration: none; }
+.nav__ways a:hover { background: var(--color-paper-2); }
+.nav__ways a span { color: var(--color-muted); font-size: var(--text-sm); }
+.nav__toggle { display: none; min-height: 44px; padding: 0 var(--space-md); border: 1px solid currentColor; border-radius: var(--radius-pill); background: transparent; color: inherit; cursor: pointer; }
+.nav__toggle:hover { background: color-mix(in oklab, currentColor 10%, transparent); }
+.nav__toggle:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+@media (max-width: 60rem) {
+  .nav__toggle { display: inline-flex; align-items: center; }
+  .nav__menu { display: none; }
+  .nav[data-open] { position: fixed; inset: 0; background: var(--color-paper); color: var(--color-ink); overflow-y: auto; }
+  body:has(.hero.film) .nav[data-open] { position: fixed; background: var(--color-paper); color: var(--color-ink); }
+  .nav[data-open] .nav__bar { flex-wrap: wrap; align-content: flex-start; }
+  .nav[data-open] .nav__menu { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-lg); width: 100%; padding: var(--space-xl) 0; font-size: var(--text-lg); }
+  .nav[data-open] .nav__ways ul { position: static; width: auto; margin-top: var(--space-sm); }
+}
+
+/* ---- sections: one container, one column gap, the head on the left line */
+.sec { padding-block: var(--section-gap); }
+.head { display: grid; gap: var(--space-lg); margin-bottom: var(--space-2xl); }
+@media (min-width: 60rem) {
+  .head--split { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-columns); align-items: end; }
+}
+.lead { color: var(--color-ink-2); }
+.sec__more { margin-top: var(--space-xl); }
+
+/* ---- retreats: the switcher */
+.switch__control { display: inline-flex; gap: var(--space-2xs); padding: var(--space-2xs); margin-bottom: var(--space-2xl); border: 1px solid var(--color-rule); border-radius: var(--radius-pill); background: var(--color-paper-2); max-width: 100%; overflow-x: auto; }
+.switch__option { position: relative; }
+.switch__option input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.switch__option span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-lg); border-radius: var(--radius-pill); white-space: nowrap; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.switch__option:hover span { background: var(--color-paper); }
+.switch__option input:checked + span { background: var(--color-ink); color: var(--color-paper); }
+@supports selector(:has(*)) {
+  .switch .switch__panel { display: none; }
+  .switch:has(.switch__option:nth-child(1) input:checked) .switch__panel:nth-of-type(2),
+  .switch:has(.switch__option:nth-child(2) input:checked) .switch__panel:nth-of-type(3),
+  .switch:has(.switch__option:nth-child(3) input:checked) .switch__panel:nth-of-type(4) { display: grid; }
+}
+.switch__panel { display: grid; gap: var(--space-2xl) var(--gap-columns); }
+.switch__panel + .switch__panel { margin-top: var(--space-2xl); }
+@media (min-width: 60rem) { .switch__panel { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; } }
+.prog__word { font: italic 400 var(--text-xl) / 1.2 var(--font-body); color: var(--color-accent); margin-bottom: var(--space-xs); }
+.prog__name { font-size: var(--text-display-s); margin-bottom: var(--space-md); }
+.prog__meaning { color: var(--color-ink-2); max-width: 42ch; margin-bottom: var(--space-xl); }
+.prog__photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-card); margin-bottom: var(--space-xl); }
+.prog__facts, .facts, .guides__rows { margin: 0; display: grid; }
+.prog__facts > div, .facts > div { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); gap: var(--space-md); padding: var(--space-sm) 0; border-top: 1px solid var(--color-rule); }
+.prog__facts dt, .facts > div > dt { color: var(--color-muted); font-size: var(--text-sm); padding-top: var(--space-3xs); }
+.prog__facts dd, .facts > div > dd { margin: 0; }
+.dates { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.dates thead th { text-align: left; font-weight: 400; font-size: var(--text-sm); color: var(--color-muted); padding: 0 var(--space-sm) var(--space-sm) 0; border-bottom: 1px solid var(--color-ink); }
+.dates th[scope="row"], .dates td { padding: var(--space-md) var(--space-sm) var(--space-md) 0; border-bottom: 1px solid var(--color-rule); text-align: left; vertical-align: middle; }
+.dates__when { font: 400 var(--text-xl) / 1.2 var(--font-display); }
+.dates__act { text-align: right !important; padding-right: 0 !important; }
+.dates tbody tr { transition: background-color var(--dur-short) var(--ease-out); }
+.dates tbody tr:hover { background: var(--color-paper-2); }
+@media (max-width: 40rem) {
+  .dates thead { display: none; }
+  .dates tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding: var(--space-md) 0; border-bottom: 1px solid var(--color-rule); }
+  .dates th[scope="row"], .dates td { border: 0; padding: 0; }
+  .dates td:nth-child(2) { grid-column: 1; color: var(--color-muted); font-size: var(--text-sm); }
+  .dates td.num { grid-column: 1; }
+  .dates__act { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+}
+
+/* ---- the stay: the hall across the width, then four steps carried by type */
+.sec--stay { padding-top: 0; }
+.room { margin: 0 0 var(--section-gap-s); height: min(64svh, 680px); }
+.room img { width: 100%; height: 100%; object-fit: cover; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2xl) var(--gap-columns); counter-reset: step; }
+@media (min-width: 40rem) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 75rem) { .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.steps__item { counter-increment: step; border-top: 1px solid var(--color-ink); padding-top: var(--space-lg); }
+.steps__item::before { content: counter(step); display: block; font: 400 var(--text-display-s) / 1 var(--font-display); color: var(--color-accent); margin-bottom: var(--space-lg); font-variant-numeric: lining-nums; }
+.steps__item h3 { margin-bottom: var(--space-sm); }
+.steps__item p { color: var(--color-ink-2); }
+
+/* ---- classes: the blush ground the lotus film melts into */
+.sec--classes { background: var(--color-paper-3); padding-bottom: var(--section-gap-s); }
+.class-types { list-style: none; margin: var(--space-2xl) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-xl); font: 400 var(--text-2xl) / 1.2 var(--font-display); }
+
+/* ---- the founder and the guides */
+.founder { display: grid; gap: var(--space-2xl) var(--gap-columns); align-items: center; }
+@media (min-width: 60rem) { .founder { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+h2.founder__statement { max-width: 22ch; font-size: clamp(1.875rem, 2.4vw + 1rem, 3.25rem); line-height: 1.12; margin-bottom: var(--space-xl); }
+.founder__portrait { margin: 0; }
+.founder__portrait img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-card); }
+.guides { display: grid; gap: var(--space-xl) var(--gap-columns); margin-top: var(--section-gap-s); padding-top: var(--space-xl); border-top: 1px solid var(--color-ink); }
+@media (min-width: 60rem) { .guides { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } .guides__film { grid-column: 2; justify-self: start; } }
+.guides__head { font-size: var(--text-2xl); }
+.guides__rows > div { display: grid; gap: var(--space-2xs); padding: var(--space-md) 0; border-bottom: 1px solid var(--color-rule); }
+@media (min-width: 40rem) { .guides__rows > div { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--gap-columns); } }
+.guides__rows dt { font: 400 var(--text-xl) / 1.25 var(--font-display); }
+.guides__rows dd { margin: 0; color: var(--color-ink-2); }
+
+/* ---- the films, on the plum band */
+.band { background: var(--color-night); color: var(--color-on-night); }
+.band h2, .band h3 { color: var(--color-on-night); }
+.band .lead { color: var(--color-on-night-muted); }
+.band .link { color: var(--color-on-night); }
+.band .link:hover { color: var(--color-gold); }
+.films { list-style: none; margin: 0; padding: 0; border-top: 1px solid color-mix(in oklab, var(--color-on-night) 30%, transparent); }
+.films__row { display: grid; grid-template-columns: minmax(0, 112px) minmax(0, 1fr) auto; gap: var(--gap-columns); align-items: center; padding: var(--space-lg) 0; border-bottom: 1px solid color-mix(in oklab, var(--color-on-night) 18%, transparent); }
+.films__still img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-card); }
+.films__row h3 { font-size: var(--text-2xl); }
+@media (max-width: 40rem) { .films__row { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); } .films__row .btn { justify-self: start; } }
+
+/* ---- visit: the farmhouse beside the facts */
+.visit { display: grid; gap: var(--space-2xl) var(--gap-columns); align-items: center; }
+@media (min-width: 60rem) { .visit { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); } }
+.visit__photo { margin: 0; }
+.visit__photo img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: var(--radius-card); }
+.visit__text h2 { margin-bottom: var(--space-md); }
+.visit__text .lead { margin-bottom: var(--space-xl); }
+.facts { margin-bottom: var(--space-xl); }
+.facts address { font-style: normal; }
+.facts a { color: inherit; }
+.hours { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-2xs) var(--space-lg); margin: 0; }
+.hours dt { color: inherit; font-size: inherit; padding: 0; }
+.hours dd { margin: 0; }
+
+/* ---- the footer: the booking once more, the name as a mast, then the facts */
+.foot { background: var(--color-ink); color: var(--color-on-night); padding: var(--section-gap-s) 0 var(--space-xl); }
+.foot h2, .foot h3 { color: var(--color-on-night); }
+.foot a:not(.btn) { color: inherit; }
+.foot a:not(.btn):hover { color: var(--color-gold); }
+.foot__close { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-xl); padding-bottom: var(--space-2xl); }
+.foot__close .lead { color: var(--color-on-night-muted); margin-top: var(--space-md); }
+.foot__mast { margin: 0; font: 600 clamp(3.5rem, 14vw, 13rem) / 0.85 var(--font-outlier); font-variation-settings: "wdth" 75, "opsz" 96; letter-spacing: -0.035em; text-transform: uppercase; white-space: nowrap; color: var(--color-on-night); padding-block: var(--space-xl); border-block: 1px solid color-mix(in oklab, var(--color-on-night) 24%, transparent); overflow: hidden; }
+.foot__cols { display: grid; gap: var(--space-xl) var(--gap-columns); padding-block: var(--space-2xl); }
+@media (min-width: 40rem) { .foot__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.foot__cols h3 { font-size: var(--text-lg); margin-bottom: var(--space-sm); }
+.foot__cols address { font-style: normal; }
+.foot__cols p + p { margin-top: var(--space-2xs); }
+.foot__legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md); font-size: var(--text-sm); color: var(--color-on-night-muted); }
+.foot__social { display: flex; gap: var(--space-lg); list-style: none; margin: 0; padding: 0; }
+
+/* ---- the phone: the booking within the thumb's reach */
+.actionbar { display: none; }
+@media (max-width: 40rem) {
+  .prog__facts > div, .facts > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-3xs); }
+}
+/* the focus ring over the film: light on dark */
+.film__stage :focus-visible { outline-color: var(--color-on-night); }
+.film__secondary { white-space: nowrap; }
+@media (max-width: 40rem) {
+  :root { --bar: 72px; }
+  .actionbar { display: block; position: fixed; inset: auto 0 0; z-index: var(--z-sticky); padding: var(--space-sm) var(--gutter) calc(var(--space-sm) + env(safe-area-inset-bottom)); background: var(--color-paper); border-top: 1px solid var(--color-rule); }
+  .actionbar .btn { width: 100%; }
+  body { padding-bottom: var(--bar); }
+}
+
+/* ---- the full list of dates */
+.ra-head h1 { margin: var(--space-xl) 0 var(--space-lg); }
+.ra-jump { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xl); }
+.ra-prog { border-top: 1px solid var(--color-rule); }
+.ra-prog + .ra-prog { padding-top: var(--section-gap-s); }
+
+/* =====================================================================================================
+   The kept films: the hero scroll film, the lotus classes film and the route film, ported with their own
+   colours tokenised below. */
+
+/* ---- The hero film (the client's reel-style scroll film; see the waivers): 7 screens of scroll scrub
+   one 53.5 s film while its stage stays on screen. */
+main > .hero.film {
+  height: 700svh;
+  padding: 0;
+  background: var(--color-film-1);
+}
+.film__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  color: var(--color-film-2);
+  /* the kit's text tokens, turned light for words on the film */
+  --ink: var(--color-film-2);
+  --muted: var(--color-film-3);
+}
+.film__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* the opening: the film fills the screen from the first frame, comes up out of black and settles
+     from a slow zoom; never a box that grows (a CSS animation, so it runs before any script) */
+  animation: film-open 2.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes film-open {
+  from {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+/* a dark band at the foot only, where the words sit; the top of the picture stays clear */
+.film__shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to top, var(--color-film-4) 0%, var(--color-film-5) 28%, var(--color-film-6) 55%);
+}
+
+/* the opening: the name set huge across the Buddha (behind him: the keyed canvas sits on top), the greeting
+   and the h1 at the foot */
+.film__name {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 53%;
+  translate: 0 -50%;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-outlier);
+  font-weight: 600;
+  font-variation-settings: "wdth" 75, "opsz" 96;
+  font-size: clamp(80px, 22.5vw, 360px);
+  line-height: 0.82;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-film-2);
+  text-shadow: 0 0 80px var(--color-film-7);
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+.film__word {
+  display: inline-block;
+  white-space: nowrap;
+}
+.film__word + .film__word {
+  margin-left: 0.22em;
+}
+.film__ch {
+  display: inline-block;
+  /* the Buddha comes up first; the letters rise after him */
+  animation: film-letter 1.2s var(--ease-out) both;
+  animation-delay: calc(1300ms + var(--i) * 55ms);
+}
+.film__cut {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  /* the same opening as the film under it, so the two stay in register */
+  animation: film-open 2.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.film__opening {
+  position: absolute;
+  inset: auto 0 0;
+  padding-bottom: calc(var(--space-2xl) + var(--bar));
+  will-change: opacity, transform;
+}
+.film__greeting {
+  margin: 0 0 var(--space-xs);
+  font: italic 400 clamp(20px, 1.6vw, 26px) / 1.2 var(--font-body);
+  opacity: 0.9;
+}
+@keyframes film-letter {
+  from {
+    opacity: 0;
+    translate: 0 0.35em;
+  }
+}
+main > .hero.film .film__opening h1 {
+  margin: 0;
+  color: inherit;
+  font-size: clamp(26px, 2.3vw, 36px);
+  line-height: 1.15;
+  max-width: 22ch;
+}
+
+/* the film's lines: uppercase, condensed, each line rising out of its own mask */
+.film__beat {
+  position: absolute;
+  left: max(var(--gutter), (100% - var(--container, 1200px)) / 2);
+  right: max(var(--gutter), (100% - var(--container, 1200px)) / 2);
+  bottom: calc(var(--space-2xl) + var(--bar));
+  margin: 0;
+  font-family: var(--font-outlier);
+  font-weight: 600;
+  font-variation-settings: "wdth" 75, "opsz" 96;
+  font-size: clamp(44px, 7.4vw, 120px);
+  line-height: 0.9;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 34px var(--color-film-8);
+  visibility: hidden;
+}
+.film__line {
+  display: block;
+  overflow: clip;
+  padding-bottom: 0.06em;
+}
+.film__line > span {
+  display: block;
+  transform: translateY(105%);
+  will-change: transform;
+}
+.film__beat--right {
+  text-align: right;
+}
+.film__beat--centre {
+  bottom: auto;
+  top: 50%;
+  translate: 0 -50%;
+  text-align: center;
+  font-size: clamp(48px, 8.6vw, 140px);
+}
+
+/* the scroll hint: a short line that draws downward, gone once the film starts */
+.film__hint {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--space-lg) + var(--bar));
+  translate: -50% 0;
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-xs);
+  font-size: var(--text-sm);
+  letter-spacing: 0.02em;
+  color: var(--color-film-9);
+}
+.film__hint-line {
+  width: 1px;
+  height: 36px;
+  background: currentColor;
+  transform-origin: top;
+  animation: film-hint 2.2s var(--ease-in-out) infinite;
+}
+@keyframes film-hint {
+  0% { transform: scaleY(0); }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+@media (max-width: 1023px) {
+  .film__hint {
+    display: none;
+  }
+}
+@media (max-width: 1023px) {
+  .film__shade {
+    background: linear-gradient(to top, var(--color-film-10) 0%, var(--color-film-11) 42%, var(--color-film-6) 72%);
+  }
+}
+@media (max-width: 639px) {
+  .film__word {
+    display: block;
+  }
+  .film__word + .film__word {
+    margin-left: 0;
+  }
+  /* a phone: the two words stacked, each wider than the Buddha so both edges show */
+  .film__name {
+    top: 31%;
+    white-space: normal;
+    font-size: clamp(96px, 31vw, 180px);
+    line-height: 0.84;
+  }
+  .film__beat {
+    font-size: clamp(40px, 12vw, 64px);
+  }
+  .film__beat--right {
+    text-align: left;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  main > .hero.film {
+    height: 100svh;
+  }
+  .film__beat,
+  .film__hint {
+    display: none;
+  }
+  .film__ch,
+  .film__cut,
+  .film__video {
+    animation: none;
+  }
+}
+
+.video-dialog {
+  width: min(1100px, 100% - 32px);
+  padding: 0;
+  border: 0;
+  background: var(--color-film-12);
+}
+.video-dialog::backdrop {
+  background: var(--color-film-13);
+}
+.video-dialog iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+.video-dialog__close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+
+
+/* ---- Classes: the lotus film, scrubbed by the scroll; times and prices drawn out from its petals ---- */
+.lotus-film {
+  position: relative;
+  margin-top: var(--space-lg);
+}
+.lotus-film.is-live {
+  height: 340svh;
+}
+.lotus-film__pin {
+  position: relative;
+  overflow: hidden;
+  height: calc(100svh - var(--nav));
+  min-height: 600px;
+}
+.lotus-film.is-live .lotus-film__pin {
+  position: sticky;
+  top: var(--nav);
+}
+.lotus-film__room {
+  position: absolute;
+  inset: -40px;
+  width: calc(100% + 80px);
+  height: calc(100% + 80px);
+  object-fit: cover;
+  filter: blur(28px) saturate(0.9);
+  opacity: 0.85;
+}
+/* the film a little smaller than the frame, so the flower has room for its notes; its edges feather into the room */
+.lotus-film__video {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: min(70vw, (100svh - var(--nav)) * 0.74 * 16 / 9);
+  aspect-ratio: 16 / 9;
+  translate: -50% -50%;
+  object-fit: cover;
+  -webkit-mask-image: linear-gradient(90deg, transparent, var(--color-film-12) 14%, var(--color-film-12) 86%, transparent), linear-gradient(transparent, var(--color-film-12) 12%, var(--color-film-12) 88%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, var(--color-film-12) 14%, var(--color-film-12) 86%, transparent), linear-gradient(transparent, var(--color-film-12) 12%, var(--color-film-12) 88%, transparent);
+  mask-composite: intersect;
+}
+/* morning light from the sides: a cream wash where the notes sit, the blush ground melting into the film's top and foot */
+.lotus-film__shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, var(--color-film-14) 0, var(--color-film-15) 21%, var(--color-film-16) 33%, var(--color-film-16) 67%, var(--color-film-15) 79%, var(--color-film-14) 100%),
+    linear-gradient(to bottom, var(--color-film-17) 0, var(--color-film-18) 12%, var(--color-film-18) 88%, var(--color-film-17) 100%);
+}
+.lotus-film__lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.lotus-film__lines g {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.lotus-film__lines path {
+  fill: none;
+  stroke: var(--color-film-19);
+  stroke-width: 1.2;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.lotus-film__lines circle {
+  fill: var(--color-film-20);
+  stroke: var(--color-film-19);
+  stroke-width: 1.5;
+}
+/* the newest line's petal tip breathes in gold */
+.lotus-film__lines g.is-newest circle {
+  fill: var(--color-film-21);
+  animation: tip-breathe 2.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes tip-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.6); }
+}
+
+/* the notes: plain type, no boxes; the times right-aligned toward the flower, the prices left-aligned */
+.lotus-film__notes {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-xl) var(--space-2xl);
+  pointer-events: none;
+}
+.notes {
+  width: min(20vw, 300px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  pointer-events: auto;
+}
+.notes ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-lg);
+}
+.notes--left {
+  text-align: right;
+}
+.notes__label {
+  margin: 0 0 var(--space-md);
+  font: italic 500 clamp(24px, 2vw, 32px) / 1 var(--font-display);
+  color: var(--color-film-22);
+}
+.note {
+  display: grid;
+  will-change: transform, opacity;
+}
+.note__kicker {
+  font: italic 500 17px / 1.1 var(--font-display);
+  color: var(--color-accent);
+}
+.note__value {
+  font-family: var(--font-outlier);
+  font-weight: 500;
+  font-variation-settings: "wdth" 75;
+  font-size: clamp(30px, 2.7vw, 42px);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+  margin: var(--space-3xs) 0 var(--space-2xs);
+}
+.note__name {
+  font: 500 16px / 1.3 var(--font-body);
+  color: var(--color-ink);
+}
+.note__detail {
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--color-film-23);
+}
+@media (max-height: 800px) and (min-width: 900px) {
+  .note__detail {
+    display: none;
+  }
+}
+@media (max-width: 899px) {
+  .lotus-film__pin {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+  .lotus-film__video {
+    position: relative;
+    left: auto;
+    top: auto;
+    translate: none;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .lotus-film__room,
+  .lotus-film__shade,
+  .lotus-film__lines {
+    display: none;
+  }
+  .lotus-film__notes {
+    position: static;
+    flex-direction: column;
+    gap: var(--space-xl);
+    padding: var(--space-xl) var(--gutter, 20px) 0;
+  }
+  .notes {
+    width: auto;
+  }
+  .notes--left {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lotus-film__lines g.is-newest circle {
+    animation: none;
+  }
+}
+
+.film__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+  pointer-events: auto;
+}
+.film__secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  color: inherit;
+  font-size: var(--text-md);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  transition: opacity var(--dur-short) var(--ease-out);
+}
+.film__secondary:hover,
+.film__secondary:focus-visible {
+  opacity: 0.82;
+}
+@media (max-width: 639px) {
+  .film__actions {
+    align-items: stretch;
+    flex-direction: column;
+    gap: var(--space-sm);
+    max-width: 320px;
+  }
+  .film__actions .btn,
+  .film__secondary {
+    justify-content: center;
+    width: 100%;
+  }
+}
